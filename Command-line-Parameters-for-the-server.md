@@ -2,7 +2,7 @@
 
 The server always runs with parameters (running without parameters only happens in windows service mode). The key parameter is ```-cmd {parameter}``` which tells the server what to do. The ```-cmd``` parameter has a following command-mode parameter that identifies what the server should do:
 
- * ```console``` or '''exec''': Run the server directly, not as a windows service (on platforms other than windows, this is the default command) 
+ * ```console``` or ```exec```: Run the server directly, not as a windows service (on platforms other than windows, this is the default command) 
  * ```install```: install as a system service (-name and -title options apply, see below). note that this is usually done by the installer, and so is not necessary
  * ```start```: start the service (same as starting through the service manager) (-name option applies, see below)
  * ```stop```: stop the server (same as stopping through the service manager) (-name option applies, see below)
@@ -41,21 +41,21 @@ email=address - place to send notifications (optional - no notifications)
 user=name of user 
 
 [web]
-host=
-http=
-https=
-rproxy-http=
-rproxy-https=
-rproxy-cert-header=
-rproxy-ssl-value=
-certname=
-cacertname=
-certkey=
-password=
-log-folder=
+host=dns name of the server (optional - defaults to 'localhost')
+http=port to run http server on (optional - defaults to 80)
+https=port to run https server on (optional, needs cert details if provided)
+rproxy-http=port reverse proxy is running on (optional)
+rproxy-https=port reverse proxy is running SSL on (optional)
+rproxy-cert-header=header reverse proxy passes ? on - see nginx config (optional)
+rproxy-ssl-value=header reverse proxy passes ? on - see nginx config (optional)
+certname=filename of ssl certificate (optional)
+cacertname=filename of ssl root certificate if base cert doesn't contain the chain (optional)
+certkey=passphrase for the cert file (optional)
+password=? don't know (optional)
+log-folder=folder to log full http request details in (optional, debugging only)
 ```
 
-either zero= or config= must be supplied
+Note that either zero= or config= must be supplied
 
 . Generally, configuration files are edited through the FHIR Console (Management tab). The default configuration file is fhirserver.cfg in the same directory as the server, but you can nominate an alternative location using the -cfg parameter:
 
