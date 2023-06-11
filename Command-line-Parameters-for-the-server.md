@@ -16,6 +16,10 @@ The server always runs with parameters (running without parameters only happens 
 The server accepts a few additional parameters on the command line:
 * ```-fake-console```: OSX only - use a fake console when running (this is a work around for an OSX limitation in Lazarus)
 * ```-cfg```: see immediately below 
+* '''-name {name}''': for '''-install''': specify the name of the server to install (defaults to 'FHIRServer')
+* '''-title {title}''': for '''-install''': specify the displayed title of the server to install (defaults to 'FHIR Server')
+* '''-endpoint {code}''': for  '''-mount''' / '''-unmount''' / '''-remount''' / '''-load''' : specify the end point of the endpoint to perform database operations (on the database for the endpoint)
+* '''-packages {list}''': for  '''-mount''' / '''-remount''' / '''-load''' : specify a set of packages to load into the database. A list of packages, separated by commas, with no spaces. Packages are identified by either {npm-id} or {mpn-id}#{version}
 
 # Configuration
 
@@ -31,8 +35,8 @@ The local configuration file is an ini file with two sections: [config] and [web
 
 ```
 [config]
-config=file - source of system configuration (conditional)
-zero=url - get configuration from some remote location (conditional)
+config=file - source of system configuration (optional)
+zero=url - get configuration from some remote location (optional)
 local=directory to use locally in zero config (optional - defaults to ?)
 version=* or comma list of 2,3,4,5 - which endpoints to load (zero mode) 
 log=file to write log to (optional - defaults to ?)
@@ -55,30 +59,29 @@ password=? don't know (optional)
 log-folder=folder to log full http request details in (optional, debugging only)
 ```
 
-Note that either zero= or config= must be supplied
+## System
 
-. Generally, configuration files are edited through the FHIR Console (Management tab). The default configuration file is fhirserver.cfg in the same directory as the server, but you can nominate an alternative location using the -cfg parameter:
+The system configuration controls the functionality of the server. The file is edited through the FHIR Console (management tab) or created by the server based on the zero configuration. 
 
-* '''-cfg {filename}''': The name of the server configuration file to use. Default is 'fhirserver.cfg' in the same directory
+The default configuration file is fhirserver.cfg in same directory as the server (if not specified in the local configuration).
 
-Alternatively, you can nominate a full url starting with either '''http:''', '''https:''', or '''file:''' that refers to an remote configuration, and the server will download the configuration from the given location. e.g. '''-cfg http://tx.fhir.org/config'''
+## Zero Config (remote configuration)
+
+Alternatively, you can nominate a zero config url in your local configuration. The zero URL is a url starting with either '''http:''', '''https:''', or '''file:''' that refers to an remote configuration, and the server will download the configuration from the given location. 
 
 When using remote configuration like this, there are three additional parameters that control the remote configuration:
 
+* '''-local {folder}''': The folder to store downloaded resources (typically 10GB or so). Default is a folder on the local system drive, but a local network drive can be specified here if the server runs e..g on a docker. 
 * '''-realm {codes}''': A comma separated list of realms to load content for. Default is all realms ('''*''')
 * '''-version {versions}''': A comma separated list of version end-points to support .e.g /r3 /r4 etc. Default is all versions ('''*''')
-* '''-local {folder}''': The folder to store downloaded resources (typically 10GB or so). Default is a folder on the local system drive, but a local network drive can be specified here if the server runs e..g on a docker. 
 
-# Additional parameters: 
+Known Zero Configurations:
+* https://storage.googleapis.com/tx-fhir-org - standard tx.fhir.org configuration
+* https://storage.googleapis.com/tx-fhir-org/packages2-fhir-org - standard packages2.fhir.org configuration
 
+# Running Test Cases 
 
-* '''-log {filename}''': Specify the filename to log to. Otherwise the server logs to the nominated system temp folder (or, on windows, c:\temp if it exists)
-* '''-name {name}''': for '''-install''': specify the name of the server to install (defaults to 'FHIRServer')
-* '''-title {title}''': for '''-install''': specify the displayed title of the server to install (defaults to 'FHIR Server')
-* '''-endpoint {code}''': for  '''-mount''' / '''-unmount''' / '''-remount''' / '''-load''' : specify the end point of the endpoint to perform database operations (on the database for the endpoint)
-* '''-packages {list}''': for  '''-mount''' / '''-remount''' / '''-load''' : specify a set of packages to load into the database. A list of packages, separated by commas, with no spaces. Packages are identified by either {npm-id} or {mpn-id}#{version}
-* '''-fake-console''': specially for debugging on OSX. On OSX, there's no console apps unless running in terminal, so when debugging, this parameter creates a fake console to watch what's going on
-
+(todo)
 
 * '''-tests''': Run the server test cases. Needs additional parameters for the 3 test content directories, see below, and also optionally '''-gui''' to run the tests using the interactive GUI mode
 * ```testinsight ```: 
