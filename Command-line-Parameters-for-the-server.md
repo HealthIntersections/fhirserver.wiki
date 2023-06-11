@@ -1,4 +1,4 @@
-= Command Parameters =
+# Command Parameters 
 
 The server always runs with parameters (running without parameters only happens in windows service mode). They key parameter is '''-cmd {parameter}''' - tell the server what to do. The '''-cmd''' parameter has a following command that identifies what the server should do:
 
@@ -23,7 +23,7 @@ Alternatively, the server accepts a few special parameters in place of the '''-c
 
 The only one that should be relevant to users of the server is -help
 
-= Configuration =
+# Configuration
 
 The server configuration is entirely defined by a configuration file. Generally, configuration files are edited through the FHIR Console (Management tab). The default configuration file is fhirserver.cfg in the same directory as the server, but you can nominate an alternative location using the -cfg parameter:
 
@@ -37,7 +37,7 @@ When using remote configuration like this, there are three additional parameters
 * '''-version {versions}''': A comma separated list of version end-points to support .e.g /r3 /r4 etc. Default is all versions ('''*''')
 * '''-local {folder}''': The folder to store downloaded resources (typically 10GB or so). Default is a folder on the local system drive, but a local network drive can be specified here if the server runs e..g on a docker. 
 
-= Additional parameters: =
+# Additional parameters: 
 
 
 * '''-log {filename}''': Specify the filename to log to. Otherwise the server logs to the nominated system temp folder (or, on windows, c:\temp if it exists)
